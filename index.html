@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTC BOT TERMINAL - FULL LIVE REAL + NV</title>
+<script src="nv.js"></script>
+<style>
+*{box-sizing:border-box}
+body{background:#07090e;color:#e5e7eb;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:10px}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.wrap{max-width:1460px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.topbanner{background:rgba(76,5,25,.6);border:1px solid rgba(154,38,66,.7);border-radius:8px;padding:6px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;color:#fecdd3}
+.topbanner .dim{color:#fda4af;opacity:.9}
+.banner{border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.banner-rose{background:rgba(76,5,25,.85);border:1px solid #e11d48;color:#ffe4e6}
+.banner-amber{background:rgba(69,26,3,.8);border:1px solid #d97706;color:#fef3c7}
+.statusbar{background:#11151f;border:1px solid rgba(31,41,55,.9);border-radius:12px;padding:10px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.dot{width:10px;height:10px;border-radius:999px;display:inline-block}.dot.on{background:#34d399}.dot.off{background:#f43f5e}
+.btn{border:0;cursor:pointer;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700}
+.btn-rose{background:#e11d48;color:#fff}.btn-emerald{background:#10b981;color:#022c22}.btn-amber{background:#fbbf24;color:#020617}.btn-slate{background:#1f2937;color:#e5e7eb;border:1px solid #374151}
+.badge{padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;border:1px solid #374151;background:#0f172a;color:#94a3b8}
+.badge-amber{background:rgba(69,26,3,.8);color:#fcd34d;border-color:rgba(217,119,6,.7)}
+.badge-rose{background:rgba(76,5,25,.8);color:#fda4af;border-color:rgba(190,18,60,.7)}
+.badge-emerald{background:rgba(6,78,59,.8);color:#6ee7b7;border-color:rgba(5,150,105,.7)}
+.grid12{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:1024px){.grid12{grid-template-columns:repeat(12,minmax(0,1fr))}.col3{grid-column:span 3}.col6{grid-column:span 6}}
+.card{background:#11151f;border:1px solid rgba(31,41,55,.9);border-radius:12px;overflow:hidden}
+.card-pad{padding:14px}
+.left-head{background:linear-gradient(to right,#d93848,#b92838);padding:14px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start}
+.left-head .title{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;font-weight:600}
+.left-head .side{font-size:20px;font-weight:800;line-height:1.2;margin-top:2px}
+.left-head .sub{font-size:11px;opacity:.9;margin-top:2px}
+.confbox{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;text-align:center}
+.confbox .lbl{font-size:9px;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.confbox .val{font-size:16px;font-weight:800}
+.chartbox{width:100%;height:285px;background:#0c1018;border:1px solid rgba(31,41,55,.8);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fbbf24;font-size:12px}
+.chartbox svg{width:100%;height:285px}
+.tfbtn{padding:2px 8px;border-radius:6px;font-weight:600;background:transparent;color:#94a3b8;border:0;cursor:pointer}
+.tfbtn.active{background:#fbbf24;color:#020617}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:640px){.statgrid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#0c1018;border:1px solid rgba(31,41,55,.8);border-radius:8px;padding:10px;text-align:center}
+.stat .lbl{font-size:10px;color:#94a3b8;text-transform:uppercase}.stat .val{font-size:14px;font-weight:700;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:10px;color:#94a3b8;border-top:1px solid rgba(31,41,55,.8);padding-top:8px}
+.chatbox{max-height:112px;overflow-y:auto;background:#0c1018;border:1px solid rgba(31,41,55,.8);border-radius:8px;padding:8px;font-size:11px;display:flex;flex-direction:column;gap:6px}
+input,select{width:100%;background:#0f172a;border:1px solid #1f2937;border-radius:8px;padding:6px 10px;font-size:12px;color:#fff;outline:none}
+label{font-size:11px;color:#cbd5e1;display:block;margin-bottom:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.row5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.toggle{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.switch{width:40px;height:20px;border-radius:999px;background:#334155;position:relative;cursor:pointer;border:0;padding:2px;display:flex;align-items:center}
+.switch.on{justify-content:flex-end}.switch .knob{width:16px;height:16px;border-radius:999px;background:#fff}
+.switch.on.bg-emerald{background:#10b981}.switch.on.bg-amber{background:#fbbf24}
+.small{font-size:11px}.tiny{font-size:10px}.muted{color:#94a3b8}.white{color:#fff}.amber{color:#fbbf24}.rose{color:#fb7185}.emerald{color:#34d399}
+.divider{border-top:1px solid #1f2937;padding-top:8px;margin-top:8px}
+.hidden{display:none!important}
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}.modal{background:#11151f;border:1px solid rgba(217,119,6,.6);border-radius:12px;padding:16px;width:100%;max-width:448px;display:flex;flex-direction:column;gap:12px}
+.foot{font-size:10px;color:#64748b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:0 4px}
+.manual-box{border-top:1px solid rgba(217,119,6,.3);padding-top:8px;display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<div class="topbanner"><span id="topLeft">BTC BOT TERMINAL - FULL LIVE REAL + NV</span><span class="dim mono" id="topRight">NV: MEMERIKSA...</span></div>
+<div id="validationBanner" class="banner banner-rose hidden"><span id="validationText"></span></div>
+<div id="dailyBanner" class="banner banner-rose hidden"><span id="dailyText"></span></div>
+<div id="pendingBanner" class="banner banner-amber hidden"><span id="pendingText"></span><span style="display:flex;gap:8px"><button class="btn btn-slate" id="pendingRefresh">Refresh Status</button><button class="btn btn-rose" id="pendingCancel">Batalkan Pending</button></span></div>
+<div class="statusbar">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px"><span id="botDot" class="dot off"></span><span><span class="tiny muted" style="display:block;text-transform:uppercase">STATUS BOT</span><b id="botStatus">STOPPED</b></span><button class="btn" id="startStopBtn">START</button><span class="badge badge-amber" id="modeBadge">MODE: LIVE_AUTO</span><span class="badge" id="armedBadge">LIVE ARMED: OFF</span><span class="badge badge-amber hidden" id="unsavedBadge">Belum Disimpan</span></div>
+<div class="tiny mono amber" style="display:flex;flex-wrap:wrap;gap:12px"><span id="rpnL"></span><span class="rose" id="dailyPnL"></span><span class="muted" id="feeInfo"></span><span class="muted" id="backupInfo"></span></div>
+</div>
+<div class="grid12">
+<div class="card col3"><div class="left-head"><div><div class="title" id="leftTitle">SINYAL UTAMA</div><div class="side" id="leftSide">LOADING</div><div class="sub mono" id="leftSub"></div></div><div class="confbox"><div class="lbl">CONFIDENCE</div><div class="val mono" id="confVal">-</div></div></div><div class="card-pad" id="leftRows"></div></div>
+<div class="col6" style="display:flex;flex-direction:column;gap:12px">
+<div class="card"><div class="card-pad" style="display:flex;flex-direction:column;gap:10px">
+<div id="invalidBanner" class="banner banner-rose hidden"><span id="invalidText"></span><button class="btn btn-amber" id="resetInvalid">Reset Batal</button></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:14px" id="chartTitle">Chart M15</b><span style="display:inline-flex;background:#0f172a;border:1px solid #1f2937;border-radius:6px;padding:2px"><button class="tfbtn active" data-tf="M5">M5</button><button class="tfbtn active" data-tf="M15">M15</button><button class="tfbtn" data-tf="H1">H1</button></span></div><span class="badge" id="candleCount">0 candle</span></div>
+<div class="chartbox" id="chartBox">LOADING DATA BINANCE FUTURES...</div>
+<div class="legend" id="emaLegend"></div>
+<div class="statgrid"><div class="stat"><div class="lbl">HARGA</div><div class="val mono white" id="statPrice">-</div></div><div class="stat"><div class="lbl">EMA20</div><div class="val mono" id="statEma20">-</div></div><div class="stat"><div class="lbl">JARAK KE SL</div><div class="val mono rose" id="statSl">-</div></div><div class="stat"><div class="lbl">JARAK KE TP1</div><div class="val mono emerald" id="statTp1">-</div></div></div>
+</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="card"><div class="card-pad"><div style="display:flex;justify-content:space-between"><span class="small" style="font-weight:600">RSI (14)</span><b class="mono" id="rsiVal">-</b></div><div class="small muted" style="margin-top:4px" id="rsiSub"></div></div></div><div class="card"><div class="card-pad"><div style="display:flex;justify-content:space-between"><span class="small" style="font-weight:600">Skor Teknikal</span><b class="mono rose" id="scoreVal">-</b></div><div class="small muted" style="margin-top:4px" id="scoreSub"></div></div></div></div>
+<div class="card"><div class="card-pad" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between"><b class="small">CS / Asisten Terminal LIVE</b><span class="tiny emerald mono">LIVE ONLINE</span></div><div class="chatbox" id="chatList"></div><form id="chatForm" style="display:flex;gap:8px"><input id="chatInput" placeholder="Tanya CS: status, sinyal, manual, batal, posisi..." /><button class="btn btn-amber" type="submit">Kirim</button></form></div></div>
+<div class="foot"><span>Eksekusi order LIVE berjalan langsung sesuai konfigurasi aktif. NV dibaca dari nv.js, otak tidak diubah.</span><span>Kelola ukuran lot, margin, dan stop loss sesuai modal LIVE.</span></div>
+</div>
+<div class="card col3"><div class="card-pad" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">Kontrol Bot LIVE</b><span style="display:inline-flex;background:#0f172a;border:1px solid #1f2937;border-radius:6px;padding:2px"><button class="tfbtn active" data-mode="LIVE_AUTO" id="modeAutoBtn">LIVE AUTO</button><button class="tfbtn" data-mode="MANUAL" id="modeManualBtn">MANUAL</button></span></div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+<div class="toggle"><span>Start / Stop</span><button class="switch" id="swRunning"><span class="knob"></span></button></div>
+<div class="toggle"><span>LIVE ARMED</span><button class="switch" id="swArmed"><span class="knob"></span></button></div>
+<div class="toggle"><span>Futures Testnet</span><button class="switch" id="swTestnet"><span class="knob"></span></button></div>
+<div class="toggle"><span>Dry Run (Simulasi Order)</span><button class="switch" id="swDry"><span class="knob"></span></button></div>
+</div>
+<div class="divider" style="display:flex;flex-direction:column;gap:6px;font-size:11px"><div style="display:flex;justify-content:space-between"><b>Binance Futures Key - dari NV</b><span class="tiny mono amber" id="credStatus">NV: MEMERIKSA</span></div><input type="password" id="apiKey" placeholder="API Key - kosongkan kalau pakai NV" autocomplete="off" /><input type="password" id="apiSecret" placeholder="API Secret - kosongkan kalau pakai NV" autocomplete="off" /><button class="btn btn-slate" id="saveCred">Set Kredensial Adapter</button><div class="tiny muted">Kalau NV sudah terisi, kolom di atas boleh kosong. NV yang dipakai. Jangan tulis API di file dashboard.</div></div>
+<div class="divider" style="display:flex;flex-direction:column;gap:10px">
+<div><div style="display:flex;justify-content:space-between;font-size:12px"><span>Risk per trade (Max 1%)</span><b class="mono amber" id="riskLabel">0.5%</b></div><input type="range" id="riskRange" min="0.1" max="1.0" step="0.1" value="0.5" /><div style="display:flex;justify-content:space-between;font-size:10px;color:#64748b"><span>0,1%</span><span>1,0%</span></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:12px"><span>Leverage (1x - 5x)</span><b class="mono amber" id="levLabel">Aktif: 2x</b></div><div class="row5" id="levBtns"></div></div>
+<div class="row2"><button class="btn" data-margin="ISOLATED" id="marginIso">ISOLATED</button><button class="btn" data-margin="CROSSED" id="marginCross">CROSS</button></div>
+<div><label>Balance (USDT) - dari NV</label><input type="number" id="balanceInput" min="1" step="1" value="10" /></div>
+<button class="btn btn-slate" id="saveSetting">Simpan Setting</button>
+</div>
+<div id="manualBox" class="manual-box hidden">
+<div style="display:flex;justify-content:space-between"><b class="tiny amber" style="text-transform:uppercase;letter-spacing:.08em">Setting Manual</b><span class="badge badge-amber" id="sizingModeLabel">Sizing Mode aktif: RISK</span></div>
+<div class="row2"><button class="btn" id="sideSell">Side: SELL</button><button class="btn" id="sideBuy">Side: BUY</button></div>
+<div class="row2"><button class="btn" id="orderMarket">Order: MARKET</button><button class="btn" id="orderLimit">Order: LIMIT</button></div>
+<div class="row2"><div><label class="tiny" id="entryLabel">Entry acuan (kosong=live)</label><input type="number" id="mEntry" step="0.01" /></div><div><label class="tiny">SL (wajib)</label><input type="number" id="mSl" step="0.01" /></div></div>
+<div class="row3"><div><label class="tiny">TP1</label><input type="number" id="mTp1" step="0.01" /></div><div><label class="tiny">TP2</label><input type="number" id="mTp2" step="0.01" /></div><div><label class="tiny">TP3</label><input type="number" id="mTp3" step="0.01" /></div></div>
+<div class="row2"><div><label class="tiny">Manual Qty (BTC)</label><input type="number" id="mQty" min="0.001" step="0.001" /></div><div><label class="tiny">Manual Risk (Max 1%)</label><input type="number" id="mRisk" min="0.1" max="1.0" step="0.1" /></div></div>
+<div class="row2"><div><label class="tiny">Manual Lev (1-5x)</label><input type="number" id="mLev" min="1" max="5" step="1" /></div><div><label class="tiny">Manual Bal (USDT)</label><input type="number" id="mBal" min="1" step="1" /></div></div>
+<div class="row2"><div><label class="tiny">Batal EMA50</label><input type="number" id="mEma50" step="1" /></div><div><label class="tiny">Batal RSI</label><input type="number" id="mRsi" step="0.5" /></div></div>
+<button class="btn btn-amber" id="saveManual">Simpan Setting Manual</button>
+<div id="manualError" class="banner banner-rose hidden"><span id="manualErrorText"></span></div>
+<div id="manualSavedBox" class="hidden" style="background:#0c1018;border:1px solid #1f2937;border-radius:8px;padding:8px;font-size:10px;color:#cbd5e1;display:flex;flex-direction:column;gap:2px"></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-rose" id="execBtn">Eksekusi</button><button class="btn btn-slate" id="closeBtn">Tutup Posisi LIVE</button></div>
+<div style="text-align:center;font-size:11px;color:#94a3b8" class="mono" id="bottomStatus">LOADING data pasar Binance Futures...</div>
+</div></div>
+</div>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal"><div style="display:flex;justify-content:space-between;border-bottom:1px solid #1f2937;padding-bottom:8px"><b class="amber" style="font-size:14px" id="modalTitle">Konfirmasi Eksekusi LIVE</b><span class="badge badge-rose" id="modalLev">FUTURES 2x</span></div><div style="background:#0c1018;border:1px solid #1f2937;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:12px" class="mono"><div style="display:flex;justify-content:space-between"><span class="muted">Side / Tipe</span><b id="modalSide">-</b></div><div style="display:flex;justify-content:space-between"><span class="muted">Qty</span><b id="modalQty">-</b></div><div style="display:flex;justify-content:space-between"><span class="muted">Entry</span><b class="amber" id="modalEntry">-</b></div><div style="display:flex;justify-content:space-between"><span class="muted">Stop Loss</span><b class="rose" id="modalSl">-</b></div><div style="display:flex;justify-content:space-between"><span class="muted">TP1 / TP2 / TP3</span><b class="emerald" id="modalTps">-</b></div><div style="display:flex;justify-content:space-between"><span class="muted">Margin</span><b id="modalMargin">-</b></div><div style="display:flex;justify-content:space-between"><span class="muted">Est. Fee</span><span id="modalFee">-</span></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-slate" id="modalCancel">Batal</button><button class="btn btn-rose" id="modalConfirm">Kirim</button></div></div></div>
+<script type="module">
+import { BtcBotCoreLive, createBinanceFuturesAdapter, LiveChatSubsystemLive, fetchBinanceKlines, fetchBinanceLivePriceAnd24h } from './btc-bot-live-core.js';
+const $ = (id)=>document.getElementById(id);
+const NV = window.BOT_NV || {};
+const hasNV = !!(window.BOT_NV && typeof window.BOT_NV === 'object');
+const hasApiInNV = !!(NV.apiKey && NV.apiSecret);
+$('topRight').textContent = hasNV ? (hasApiInNV ? 'NV TERBACA - API TERISI - REAL' : 'NV TERBACA - API KOSONG - ISI DI NV.JS') : 'NV TIDAK KETEMU - TARUH NV.JS DI FOLDER YANG SAMA';
+$('credStatus').textContent = hasApiInNV ? 'NV: API TERISI' : 'NV: API KOSONG';
+let manualCred = { apiKey:'', apiSecret:'' };
+const getCreds = ()=>{ if(manualCred.apiKey && manualCred.apiSecret) return manualCred; return { apiKey: NV.apiKey || '', apiSecret: NV.apiSecret || '' }; };
+const getTestnet = ()=> Boolean(NV.testnet);
+let adapter = null;
+try{ adapter = createBinanceFuturesAdapter(getCreds, getTestnet); }catch(e){}
+const core = new BtcBotCoreLive({ balance: Number(NV.balance)||10, riskPct: Number(NV.riskPct)||0.5, leverage: Number(NV.leverage)||2, marginType: NV.marginType||'ISOLATED', mode: NV.mode||'LIVE_AUTO', testnet: getTestnet(), dryRun: Boolean(NV.dryRun), liveArmed:false }, adapter);
+const cs = new LiveChatSubsystemLive(core);
+if(NV.balance) $('balanceInput').value = NV.balance;
+if(NV.riskPct){ $('riskRange').value = NV.riskPct; $('riskLabel').textContent = NV.riskPct + '%'; }
+if(NV.leverage) $('levLabel').textContent = 'Aktif: ' + NV.leverage + 'x';
+let curLev = Number(NV.leverage)||2;
+const levBox = $('levBtns'); levBox.innerHTML='';
+for(let i=1;i<=5;i++){ const b=document.createElement('button'); b.className='btn '+(i===curLev?'btn-amber':'btn-slate'); b.textContent=i+'x'; b.onclick=()=>{ curLev=i; $('levLabel').textContent='Aktif: '+i+'x'; [...levBox.children].forEach((c,idx)=>{ c.className='btn '+((idx+1)===i?'btn-amber':'btn-slate'); }); }; levBox.appendChild(b); }
+function setSwitch(id, on, cls){ const el=$(id); el.classList.toggle('on', !!on); el.classList.toggle('bg-emerald', !!on && cls==='emerald'); el.classList.toggle('bg-amber', !!on && cls==='amber'); }
+setSwitch('swRunning', true, 'emerald'); setSwitch('swArmed', false, 'amber'); setSwitch('swTestnet', getTestnet(), 'amber'); setSwitch('swDry', Boolean(NV.dryRun), 'amber');
+function fmt(n){ if(!Number.isFinite(Number(n))) return '-'; return Number(n).toLocaleString('id-ID',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function render(snap){
+  try{
+    const s = snap || core.getSnapshot();
+    const sig = s.liveSignal; const st = s.state;
+    $('botStatus').textContent = s.config.running ? 'RUNNING' : 'STOPPED';
+    $('botDot').className = 'dot ' + (s.config.running ? 'on' : 'off');
+    $('modeBadge').textContent = 'MODE: ' + s.config.mode;
+    $('armedBadge').textContent = 'LIVE ARMED: ' + (s.config.liveArmed ? 'ON' : 'OFF');
+    $('leftSide').textContent = sig.side || '-';
+    $('leftSub').textContent = sig.side==='NEUTRAL' ? 'Tidak ada sinyal' : 'Entry ' + fmt(sig.entry) + ' | SL ' + fmt(sig.sl);
+    $('confVal').textContent = sig.confidence ? sig.confidence + '%' : '-';
+    $('statPrice').textContent = fmt(st.price);
+    $('statEma20').textContent = fmt(st.ema20);
+    $('statSl').textContent = (st.price && sig.sl) ? fmt(Math.abs(st.price - sig.sl)) : '-';
+    $('statTp1').textContent = (st.price && sig.tp1) ? fmt(Math.abs(st.price - sig.tp1)) : '-';
+    $('rsiVal').textContent = st.rsi14 ?? '-';
+    $('scoreVal').textContent = sig.score ?? '-';
+    $('scoreSub').textContent = sig.summary || '';
+    $('rsiSub').textContent = 'EMA50 ' + fmt(st.ema50) + ' | EMA100 ' + fmt(st.ema100);
+    $('candleCount').textContent = (s.candles?.length||0) + ' candle';
+    $('emaLegend').textContent = 'EMA20 ' + fmt(st.ema20) + ' | EMA50 ' + fmt(st.ema50) + ' | EMA100 ' + fmt(st.ema100) + ' | Swing High ' + fmt(st.swingHigh) + ' | Swing Low ' + fmt(st.swingLow);
+    $('rpnL').textContent = 'rPnL ' + fmt(st.realizedPnl);
+    $('dailyPnL').textContent = 'Daily ' + fmt(st.dailyRealizedPnl);
+    $('feeInfo').textContent = 'Fee ' + fmt(st.totalFeePaid);
+    $('bottomStatus').textContent = 'Harga ' + fmt(st.price) + ' | NV ' + (hasApiInNV ? 'TERISI' : 'KOSONG') + ' | DryRun ' + (s.config.dryRun ? 'ON' : 'OFF - REAL') + ' | Armed ' + (s.config.liveArmed ? 'ON' : 'OFF');
+    let rows = '';
+    rows += '<div style="display:flex;justify-content:space-between;font-size:12px"><span>Entry</span><b>'+fmt(sig.entry)+'</b></div>';
+    rows += '<div style="display:flex;justify-content:space-between;font-size:12px"><span>SL</span><b class="rose">'+fmt(sig.sl)+'</b></div>';
+    rows += '<div style="display:flex;justify-content:space-between;font-size:12px"><span>TP1</span><b class="emerald">'+fmt(sig.tp1)+'</b></div>';
+    rows += '<div style="display:flex;justify-content:space-between;font-size:12px"><span>TP2</span><b class="emerald">'+fmt(sig.tp2)+'</b></div>';
+    rows += '<div style="display:flex;justify-content:space-between;font-size:12px"><span>TP3</span><b class="emerald">'+fmt(sig.tp3)+'</b></div>';
+    rows += '<div style="font-size:11px;color:#94a3b8;margin-top:8px">'+(sig.invalidation||'')+'</div>';
+    if(st.position){ rows += '<div style="margin-top:8px;background:#0c1018;padding:8px;border-radius:8px;font-size:11px">POSISI '+st.position.side+' '+st.position.qty+' @ '+fmt(st.position.entry)+' | SL '+fmt(st.position.sl)+' | uPnL '+fmt(s.unrealizedPnl)+'</div>'; }
+    if(st.pendingOrder){ rows += '<div style="margin-top:8px;background:#422006;padding:8px;border-radius:8px;font-size:11px">PENDING '+st.pendingOrder.side+' '+st.pendingOrder.qty+' @ '+fmt(st.pendingOrder.limitPrice)+'</div>'; }
+    $('leftRows').innerHTML = rows;
+    // chart simple
+    if(s.candles && s.candles.length>2){
+      const cs2 = s.candles.slice(-60); let min=Math.min(...cs2.map(c=>c.l)); let max=Math.max(...cs2.map(c=>c.h)); let rng=(max-min)||1;
+      let W=900, H=285, svg='<svg viewBox="0 0 '+W+' '+H+'">';
+      cs2.forEach((c,i)=>{ const x=10+i*(W-20)/cs2.length; const yH=H-20-((c.h-min)/rng)*(H-40); const yL=H-20-((c.l-min)/rng)*(H-40); const yO=H-20-((c.o-min)/rng)*(H-40); const yC=H-20-((c.c-min)/rng)*(H-40); const col=c.c>=c.o?'#10b981':'#e11d48'; svg+='<line x1="'+x+'" y1="'+yH+'" x2="'+x+'" y2="'+yL+'" stroke="'+col+'" stroke-width="1"/><rect x="'+(x-4)+'" y="'+Math.min(yO,yC)+'" width="8" height="'+Math.max(2,Math.abs(yC-yO))+'" fill="'+col+'"/>'; });
+      svg+='</svg>'; $('chartBox').innerHTML=svg;
+    }
+    if(s.config.validationError){ $('validationBanner').classList.remove('hidden'); $('validationText').textContent = s.config.validationError; } else { $('validationBanner').classList.add('hidden'); }
+    if(st.invalidated){ $('invalidBanner').classList.remove('hidden'); $('invalidText').textContent = st.invalidationReason || 'Sinyal Batal'; } else { $('invalidBanner').classList.add('hidden'); }
+    if(st.dailyLossStopped){ $('dailyBanner').classList.remove('hidden'); $('dailyText').textContent = 'Batas rugi harian tercapai. Entry baru diblokir.'; } else { $('dailyBanner').classList.add('hidden'); }
+    if(st.pendingOrder){ $('pendingBanner').classList.remove('hidden'); $('pendingText').textContent = 'Pending ' + st.pendingOrder.side + ' @ ' + fmt(st.pendingOrder.limitPrice); } else { $('pendingBanner').classList.add('hidden'); }
+  }catch(e){}
+}
+function addChat(sender, text){ const d=document.createElement('div'); d.textContent = sender + ': ' + text; d.style.color = sender==='ANDA' ? '#fff' : '#fbbf24'; $('chatList').appendChild(d); $('chatList').scrollTop=$('chatList').scrollHeight; }
+$('chatForm').onsubmit=(e)=>{ e.preventDefault(); const v=$('chatInput').value.trim(); if(!v) return; addChat('ANDA', v); const msgs=cs.send(v); const last=msgs[msgs.length-1]; if(last) addChat('CS-LIVE', last.text); $('chatInput').value=''; };
+$('startStopBtn').onclick=()=>{ const cur=core.getSnapshot().config.running; const s=core.setRunning(!cur); render(s); };
+$('swRunning').onclick=()=>{ const cur=core.getSnapshot().config.running; const s=core.setRunning(!cur); setSwitch('swRunning', !cur, 'emerald'); render(s); };
+$('swArmed').onclick=()=>{ const cur=core.getSnapshot().config.liveArmed; const s=core.setLiveArmed(!cur); setSwitch('swArmed', !cur, 'amber'); render(s); };
+$('swTestnet').onclick=()=>{ addChat('CS-LIVE','Testnet tidak bisa diubah saat posisi aktif. Ubah di nv.js, lalu refresh dashboard.'); };
+$('swDry').onclick=()=>{ addChat('CS-LIVE','DryRun dibaca dari nv.js. Ubah dryRun di nv.js, lalu refresh. Otak tidak diubah.'); };
+$('saveCred').onclick=()=>{ const k=$('apiKey').value.trim(); const sec=$('apiSecret').value.trim(); if(k && sec){ manualCred={apiKey:k, apiSecret:sec}; $('credStatus').textContent='MANUAL: API TERISI (sementara, tidak disimpan di file)'; addChat('CS-LIVE','Kredensial manual diset untuk sesi ini. Untuk permanen, isi di nv.js.'); } else { addChat('CS-LIVE','Isi API Key dan Secret dulu, atau isi di nv.js.'); } };
+$('riskRange').oninput=(e)=>{ $('riskLabel').textContent=e.target.value+'%'; };
+$('saveSetting').onclick=()=>{ const s=core.updateConfig({ riskPct:Number($('riskRange').value)||0.5, leverage:curLev, balance:Number($('balanceInput').value)||10, marginType: core.getSnapshot().config.marginType }); render(s); addChat('CS-LIVE','Setting disimpan ke otak.'); };
+$('marginIso').onclick=()=>{ const s=core.updateConfig({ marginType:'ISOLATED' }); render(s); };
+$('marginCross').onclick=()=>{ const s=core.updateConfig({ marginType:'CROSSED' }); render(s); };
+$('modeAutoBtn').onclick=()=>{ const s=core.updateConfig({ mode:'LIVE_AUTO' }); $('manualBox').classList.add('hidden'); render(s); };
+$('modeManualBtn').onclick=()=>{ const s=core.updateConfig({ mode:'MANUAL' }); $('manualBox').classList.remove('hidden'); render(s); };
+let curSide='SELL', curOrder='MARKET';
+$('sideSell').onclick=()=>{ curSide='SELL'; core.setManualDraft({side:'SELL'}); };
+$('sideBuy').onclick=()=>{ curSide='BUY'; core.setManualDraft({side:'BUY'}); };
+$('orderMarket').onclick=()=>{ curOrder='MARKET'; core.setManualDraft({orderType:'MARKET'}); };
+$('orderLimit').onclick=()=>{ curOrder='LIMIT'; core.setManualDraft({orderType:'LIMIT'}); };
+$('saveManual').onclick=()=>{ core.setManualDraft({ side:curSide, orderType:curOrder, entry:$('mEntry').value, sl:$('mSl').value, tp1:$('mTp1').value, tp2:$('mTp2').value, tp3:$('mTp3').value, qty:$('mQty').value, riskPct:$('mRisk').value||0.5, leverage:$('mLev').value||curLev, balance:$('mBal').value||Number($('balanceInput').value)||10, ema50Invalidation:$('mEma50').value, rsiInvalidation:$('mRsi').value }); const s=core.saveManualSetting(); if(s.state.validationError){ $('manualError').classList.remove('hidden'); $('manualErrorText').textContent=s.state.validationError; } else { $('manualError').classList.add('hidden'); $('manualSavedBox').classList.remove('hidden'); $('manualSavedBox').textContent='Manual tersimpan: '+s.manualSaved.side+' @ '+fmt(s.manualSaved.entry)+' SL '+fmt(s.manualSaved.sl); } render(s); };
+$('execBtn').onclick=()=>{ const s=core.getSnapshot(); $('modalSide').textContent=s.config.mode==='MANUAL' ? (s.manualSaved? s.manualSaved.side+' MANUAL':'MANUAL BELUM DISIMPAN') : s.liveSignal.side+' AUTO'; $('modalQty').textContent=s.sizing.qty; $('modalEntry').textContent=fmt(s.config.mode==='MANUAL' && s.manualSaved ? s.manualSaved.entry : s.liveSignal.entry); $('modalSl').textContent=fmt(s.config.mode==='MANUAL' && s.manualSaved ? s.manualSaved.sl : s.liveSignal.sl); $('modalTps').textContent=fmt(s.liveSignal.tp1)+' / '+fmt(s.liveSignal.tp2)+' / '+fmt(s.liveSignal.tp3); $('modalMargin').textContent=fmt(s.sizing.requiredMargin)+' USDT'; $('modalFee').textContent=fmt(s.sizing.notional*0.0008)+' USDT'; $('modalLev').textContent='FUTURES '+s.config.leverage+'x'; $('modalBg').classList.add('show'); };
+$('modalCancel').onclick=()=>$('modalBg').classList.remove('show');
+$('modalConfirm').onclick=async()=>{ $('modalBg').classList.remove('show'); const s=await core.openManualPosition(); render(s); };
+$('closeBtn').onclick=async()=>{ const s=await core.closePosition('MANUAL_CLOSE'); render(s); };
+$('resetInvalid').onclick=()=>{ const s=core.clearInvalidation('Reset manual'); render(s); };
+$('pendingCancel').onclick=async()=>{ const s=await core.cancelPendingLimitOrder('Batal dari dashboard'); render(s); };
+$('pendingRefresh').onclick=async()=>{ const s=await core.pollPendingLimitOrder(); render(core.getSnapshot()); };
+async function fetchAll(){
+  try{ const klines=await fetchBinanceKlines('BTCUSDT','M15',100,null,false); const pxData=await fetchBinanceLivePriceAnd24h('BTCUSDT',null,false); const snap=core.applyMarketCandles(klines, pxData.price, pxData.change24hPct); render(snap); }catch(e){ $('bottomStatus').textContent='Gagal ambil data: '+e.message; }
+  try{ const pxData=await fetchBinanceLivePriceAnd24h('BTCUSDT',null,false); const snap=await core.onPriceTick(pxData.price, null, pxData.change24hPct); render(snap); }catch(e){}
+}
+await fetchAll();
+setInterval(fetchAll, 15000);
+setInterval(async()=>{ try{ const d=await fetchBinanceLivePriceAnd24h('BTCUSDT',null,false); const s=await core.onPriceTick(d.price, null, d.change24hPct); render(s); }catch(e){} }, 3000);
+render(core.getSnapshot());
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>
